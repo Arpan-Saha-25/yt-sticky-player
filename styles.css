@@ -1,0 +1,45 @@
+@media (min-width: 1016px) {
+  /* Unblock sticky ancestors without breaking layout */
+  ytd-watch-flexy:not([theater]):not([fullscreen]),
+  ytd-watch-flexy:not([theater]):not([fullscreen]) #columns,
+  ytd-watch-flexy:not([theater]):not([fullscreen]) #primary,
+  ytd-watch-flexy:not([theater]):not([fullscreen]) #primary-inner,
+  ytd-watch-flexy:not([theater]):not([fullscreen]) #player-container-outer,
+  ytd-watch-flexy:not([theater]):not([fullscreen]) #player-container {
+    overflow: visible !important;
+    transform: none !important;
+    contain: none !important;
+  }
+
+  /* Pin the player wrapper */
+  ytd-watch-flexy:not([theater]):not([fullscreen]) #player,
+  ytd-watch-flexy:not([theater]):not([fullscreen]) #player-container-outer {
+    position: sticky !important;
+    top: 68px !important;
+    z-index: 500 !important;
+  }
+
+  ytd-watch-flexy:not([theater]):not([fullscreen]) #player {
+    background-color: var(--yt-spec-base-background, #0f0f0f);
+    border-radius: 12px;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    transition: box-shadow 0.22s ease;
+  }
+
+  html.yt-sticky-scrolled ytd-watch-flexy:not([theater]):not([fullscreen]) #player {
+    box-shadow: 0 18px 36px -6px rgba(0, 0, 0, 0.75),
+                0 6px 14px -4px rgba(0, 0, 0, 0.55) !important;
+  }
+
+  /* Keep ambient glow from bleeding over #secondary */
+  ytd-watch-flexy:not([theater]):not([fullscreen]) #cinematics {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  ytd-watch-flexy:not([theater]):not([fullscreen]) #secondary {
+    position: relative !important;
+    z-index: 600 !important;
+    background-color: var(--yt-spec-base-background, #0f0f0f);
+  }
+}
